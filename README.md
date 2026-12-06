@@ -1,4 +1,4 @@
-[![arckhe-vox — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-vox/)
+[![arckhe-vox — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-vox/guia/)
 
 # arckheVOX
 
