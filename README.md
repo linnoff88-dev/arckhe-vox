@@ -1,4 +1,6 @@
 # inemaVOX
+[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-vox/)
+
 
 <p align="center">
   <img src="docs/inemavox.jpg" alt="inemaVOX - Suite de Voz com IA" width="800"/>
