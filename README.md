@@ -1,5 +1,5 @@
 # inemaVOX
-[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-vox/)
+[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-vox/guia/)
 
 
 <p align="center">
