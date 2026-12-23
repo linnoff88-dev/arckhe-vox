@@ -37,6 +37,7 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 <div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-vox/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-vox/guia/">Guia</a></div>
 <div class="wrap">
 <h1>inemaVOX</h1>
+<p><a href="https://linnoff88-dev.github.io/arckhe-vox/guia/"><img src="https://linnoff88-dev.github.io/arckhe-vox/capa/capa.png" alt="ARCKHÉ AI"></a></p>
 <p></p></p>
 <p>Suite de voz com IA local. Dubla, transcreve, corta e baixa videos com modelos rodando direto na GPU — sem custo de API, sem nuvem. Interface web com monitor em tempo real.</p>
 <p><strong>Versao atual: 1.9.3</strong></p>
@@ -44,16 +45,16 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 <p>> para rodar Chatterbox TTS/VC e Whisper local. Se voce precisa rodar em maquina</p>
 <p>> <strong>sem GPU</strong> (VPS, laptop antigo, servidor cloud basico), use o <strong>inemaVOX 2</strong> —</p>
 <p>> mesmo produto, mas tudo via API cloud (Groq, OpenAI) ou processamento em CPU.</p>
-<p>---</p>
+<hr>
 <h2>Recursos</h2>
 <table>
 <tr><th>Recurso</th><th>Script</th><th>Descricao</th><th>Docs</th></tr>
-<tr><th>**Baixar**</th><th>`baixar_v1.py`</th><th>Download de videos do YouTube, TikTok, Instagram, Facebook e +1000 sites</th><th>[docs/baixar.md](docs/baixar.md)</th></tr>
-<tr><th>**Dublar**</th><th>`dublar_pro_v5.py`</th><th>Traduz e dubla videos com IA (10 etapas)</th><th>[docs/dublar.md](docs/dublar.md)</th></tr>
-<tr><th>**Transcrever**</th><th>`transcrever_v1.py`</th><th>Gera legendas SRT/TXT/JSON com Whisper ou Parakeet</th><th>[docs/transcrever.md](docs/transcrever.md)</th></tr>
-<tr><th>**Cortar**</th><th>`clipar_v1.py`</th><th>Extrai clips por timestamps ou detecta momentos virais com LLM</th><th>[docs/cortar.md](docs/cortar.md)</th></tr>
+<tr><th><strong>Baixar</strong></th><th><code>baixar_v1.py</code></th><th>Download de videos do YouTube, TikTok, Instagram, Facebook e +1000 sites</th><th><a href="docs/baixar.md">docs/baixar.md</a></th></tr>
+<tr><th><strong>Dublar</strong></th><th><code>dublar_pro_v5.py</code></th><th>Traduz e dubla videos com IA (10 etapas)</th><th><a href="docs/dublar.md">docs/dublar.md</a></th></tr>
+<tr><th><strong>Transcrever</strong></th><th><code>transcrever_v1.py</code></th><th>Gera legendas SRT/TXT/JSON com Whisper ou Parakeet</th><th><a href="docs/transcrever.md">docs/transcrever.md</a></th></tr>
+<tr><th><strong>Cortar</strong></th><th><code>clipar_v1.py</code></th><th>Extrai clips por timestamps ou detecta momentos virais com LLM</th><th><a href="docs/cortar.md">docs/cortar.md</a></th></tr>
 </table>
-<p>---</p>
+<hr>
 <h2>Arquitetura</h2>
 <pre>
 ┌─────────────────────────────────────────────────────────────┐
@@ -90,12 +91,12 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 <p>O inemavox roda <strong>diretamente no host</strong> (sem Docker para API e frontend). O Ollama e unico componente em Docker:</p>
 <table>
 <tr><th>Componente</th><th>Modo</th><th>Porta</th></tr>
-<tr><th>Frontend (Next.js)</th><th>processo local (`npm run dev`)</th><th>`:3010`</th></tr>
-<tr><th>API (FastAPI + uvicorn)</th><th>processo local (venv Python)</th><th>`:8010`</th></tr>
-<tr><th>Ollama</th><th>Docker container `openclaw-ollama`</th><th>`:11434`</th></tr>
+<tr><th>Frontend (Next.js)</th><th>processo local (<code>npm run dev</code>)</th><th><code>:3010</code></th></tr>
+<tr><th>API (FastAPI + uvicorn)</th><th>processo local (venv Python)</th><th><code>:8010</code></th></tr>
+<tr><th>Ollama</th><th>Docker container <code>openclaw-ollama</code></th><th><code>:11434</code></th></tr>
 </table>
 <p>O projeto tambem tem suporte a modo Docker completo (<code>./start.sh --docker</code>) via <code>docker-compose.yml</code>, mas para hardware GB10 o modo local e preferido por facilitar o acesso direto a GPU e ao venv com patches de compatibilidade ja aplicados.</p>
-<p>---</p>
+<hr>
 <h2>Inicio Rapido</h2>
 <h3>Opcao 1: Script de inicializacao</h3>
 <pre>
@@ -118,22 +119,22 @@ cd web &amp;&amp; npm install &amp;&amp; npm run dev -- -p 3010 -H 0.0.0.0 &amp;
 <pre>
 ./start.sh --docker
 </pre>
-<p>---</p>
+<hr>
 <h2>Interface Web</h2>
-<h3>Dashboard (`/`)</h3>
+<h3>Dashboard (<code>/</code>)</h3>
 <ul>
 <li>Status do sistema: GPU, CPU, RAM, Ollama</li>
 <li>Cards de acao rapida para cada funcionalidade</li>
 <li>Tabela de jobs recentes com tipo, status e link para detalhes</li>
 </ul>
-<h3>Baixar Video (`/download`) — *novo em v5.3.0*</h3>
+<h3>Baixar Video (<code>/download</code>) — *novo em v5.3.0*</h3>
 <ul>
 <li>Cole o link do video (YouTube, TikTok, Instagram, Facebook, Twitter/X, Twitch, +1000 sites)</li>
 <li>Escolha a qualidade: Melhor, 1080p, 720p, 480p ou So Audio (MP3)</li>
 <li>Acompanhe o progresso do download em tempo real</li>
 <li>Player inline e download direto ao concluir</li>
 </ul>
-<h3>Dublar Video (`/new`)</h3>
+<h3>Dublar Video (<code>/new</code>)</h3>
 <ul>
 <li>URL do YouTube ou upload de arquivo local</li>
 <li>Idioma de origem (auto-detect) e destino</li>
@@ -142,7 +143,7 @@ cd web &amp;&amp; npm install &amp;&amp; npm run dev -- -p 3010 -H 0.0.0.0 &amp;
 <li>Modelo Whisper: tiny, small, medium, large, large-v3</li>
 <li>Opcoes avancadas: sync mode, diarizacao, stretch maximo, seed</li>
 </ul>
-<h3>Transcrever Video (`/transcribe`)</h3>
+<h3>Transcrever Video (<code>/transcribe</code>)</h3>
 <ul>
 <li>URL ou upload de arquivo</li>
 <li>Motor ASR: Whisper ou Parakeet (NVIDIA)</li>
@@ -150,7 +151,7 @@ cd web &amp;&amp; npm install &amp;&amp; npm run dev -- -p 3010 -H 0.0.0.0 &amp;
 <li>Idioma de origem (auto-detect ou especifico)</li>
 <li>Download da transcricao em SRT, TXT ou JSON</li>
 </ul>
-<h3>Cortar Video (`/cut`)</h3>
+<h3>Cortar Video (<code>/cut</code>)</h3>
 <ul>
 <li><strong>Modo Manual</strong>: informe timestamps no formato <code>MM:SS-MM:SS</code> separados por virgula</li>
 <li><strong>Modo Viral (IA)</strong>: LLM analisa a transcricao e identifica os N melhores momentos</li>
@@ -158,7 +159,7 @@ cd web &amp;&amp; npm install &amp;&amp; npm run dev -- -p 3010 -H 0.0.0.0 &amp;
 <li>Configuravel: numero de clips, duracao minima/maxima, modelo Whisper</li>
 <li>Download individual ou ZIP com todos os clips</li>
 </ul>
-<h3>Lista de Jobs (`/jobs`)</h3>
+<h3>Lista de Jobs (<code>/jobs</code>)</h3>
 <ul>
 <li>Historico completo com tipo (Dublagem/Transcricao/Corte/Download) e status</li>
 <li><strong>Filtro por tipo</strong>: Todos / Dublagem / Corte / Transcricao / Download (com contador)</li>
@@ -169,7 +170,7 @@ cd web &amp;&amp; npm install &amp;&amp; npm run dev -- -p 3010 -H 0.0.0.0 &amp;
 <li>Botao de excluir job direto na lista (sem entrar no detalhe)</li>
 <li>Link direto para detalhes de cada job</li>
 </ul>
-<h3>Detalhe do Job (`/jobs/[id]`)</h3>
+<h3>Detalhe do Job (<code>/jobs/[id]</code>)</h3>
 <ul>
 <li>Barra de progresso por etapa com tempo decorrido e estimativas para etapas pendentes</li>
 <li>Progresso detalhado de ferramentas em tempo real (%, velocidade, ETA dentro da etapa)</li>
@@ -179,15 +180,15 @@ cd web &amp;&amp; npm install &amp;&amp; npm run dev -- -p 3010 -H 0.0.0.0 &amp;
 <li>Secao de resultado especifica por tipo de job</li>
 <li>Acoes: cancelar (job ativo), re-tentar (job falho/cancelado), excluir</li>
 </ul>
-<p>---</p>
+<hr>
 <h2>Scripts CLI</h2>
 <p>Cada script tem documentacao detalhada com todos os parametros, exemplos e dicas:</p>
 <table>
 <tr><th>Script</th><th>Documentacao</th></tr>
-<tr><th>`baixar_v1.py`</th><th>[docs/baixar.md](docs/baixar.md) — qualidades, sites suportados, exemplos</th></tr>
-<tr><th>`dublar_pro_v5.py`</th><th>[docs/dublar.md](docs/dublar.md) — pipeline, TTS, sync, traducao</th></tr>
-<tr><th>`transcrever_v1.py`</th><th>[docs/transcrever.md](docs/transcrever.md) — ASR, formatos de saida, idiomas</th></tr>
-<tr><th>`clipar_v1.py`</th><th>[docs/cortar.md](docs/cortar.md) — modo manual, modo viral, providers LLM</th></tr>
+<tr><th><code>baixar_v1.py</code></th><th><a href="docs/baixar.md">docs/baixar.md</a> — qualidades, sites suportados, exemplos</th></tr>
+<tr><th><code>dublar_pro_v5.py</code></th><th><a href="docs/dublar.md">docs/dublar.md</a> — pipeline, TTS, sync, traducao</th></tr>
+<tr><th><code>transcrever_v1.py</code></th><th><a href="docs/transcrever.md">docs/transcrever.md</a> — ASR, formatos de saida, idiomas</th></tr>
+<tr><th><code>clipar_v1.py</code></th><th><a href="docs/cortar.md">docs/cortar.md</a> — modo manual, modo viral, providers LLM</th></tr>
 </table>
 <h3>Exemplos rapidos</h3>
 <pre>
@@ -206,66 +207,66 @@ python clipar_v1.py --in video.mp4 --outdir ./clips --mode manual --timestamps &
 # Cortar (viral com IA)
 python clipar_v1.py --in video.mp4 --outdir ./clips --mode viral --ollama-model qwen2.5:7b --num-clips 5
 </pre>
-<p>---</p>
+<hr>
 <h2>API REST</h2>
 <h3>Sistema</h3>
 <table>
 <tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>GET</th><th>`/api/health`</th><th>Health check e versao</th></tr>
-<tr><th>GET</th><th>`/api/system/status`</th><th>Status GPU, CPU, RAM, disco, Ollama</th></tr>
-<tr><th>GET</th><th>`/api/stats`</th><th>Estatisticas e ETAs aprendidos</th></tr>
+<tr><th>GET</th><th><code>/api/health</code></th><th>Health check e versao</th></tr>
+<tr><th>GET</th><th><code>/api/system/status</code></th><th>Status GPU, CPU, RAM, disco, Ollama</th></tr>
+<tr><th>GET</th><th><code>/api/stats</code></th><th>Estatisticas e ETAs aprendidos</th></tr>
 </table>
 <h3>Modelos e Ollama</h3>
 <table>
 <tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>GET</th><th>`/api/models/options`</th><th>Todas opcoes: TTS, vozes, Whisper, idiomas</th></tr>
-<tr><th>GET</th><th>`/api/models/ollama`</th><th>Modelos Ollama disponiveis</th></tr>
-<tr><th>POST</th><th>`/api/models/ollama/unload`</th><th>Descarregar modelo (liberar VRAM)</th></tr>
-<tr><th>GET</th><th>`/api/ollama/status`</th><th>Status do Ollama</th></tr>
-<tr><th>POST</th><th>`/api/ollama/start`</th><th>Iniciar servico Ollama</th></tr>
-<tr><th>POST</th><th>`/api/ollama/stop`</th><th>Parar servico Ollama</th></tr>
-<tr><th>POST</th><th>`/api/ollama/pull`</th><th>Baixar modelo Ollama</th></tr>
+<tr><th>GET</th><th><code>/api/models/options</code></th><th>Todas opcoes: TTS, vozes, Whisper, idiomas</th></tr>
+<tr><th>GET</th><th><code>/api/models/ollama</code></th><th>Modelos Ollama disponiveis</th></tr>
+<tr><th>POST</th><th><code>/api/models/ollama/unload</code></th><th>Descarregar modelo (liberar VRAM)</th></tr>
+<tr><th>GET</th><th><code>/api/ollama/status</code></th><th>Status do Ollama</th></tr>
+<tr><th>POST</th><th><code>/api/ollama/start</code></th><th>Iniciar servico Ollama</th></tr>
+<tr><th>POST</th><th><code>/api/ollama/stop</code></th><th>Parar servico Ollama</th></tr>
+<tr><th>POST</th><th><code>/api/ollama/pull</code></th><th>Baixar modelo Ollama</th></tr>
 </table>
 <h3>Jobs — Criar</h3>
 <table>
 <tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>POST</th><th>`/api/jobs`</th><th>Criar job de dublagem</th></tr>
-<tr><th>POST</th><th>`/api/jobs/upload`</th><th>Criar job de dublagem com upload de arquivo</th></tr>
-<tr><th>POST</th><th>`/api/jobs/download`</th><th>Criar job de download de video</th></tr>
-<tr><th>POST</th><th>`/api/jobs/transcribe`</th><th>Criar job de transcricao</th></tr>
-<tr><th>POST</th><th>`/api/jobs/transcribe/upload`</th><th>Criar job de transcricao com upload</th></tr>
-<tr><th>POST</th><th>`/api/jobs/cut`</th><th>Criar job de corte de clips</th></tr>
-<tr><th>POST</th><th>`/api/jobs/cut/upload`</th><th>Criar job de corte com upload</th></tr>
+<tr><th>POST</th><th><code>/api/jobs</code></th><th>Criar job de dublagem</th></tr>
+<tr><th>POST</th><th><code>/api/jobs/upload</code></th><th>Criar job de dublagem com upload de arquivo</th></tr>
+<tr><th>POST</th><th><code>/api/jobs/download</code></th><th>Criar job de download de video</th></tr>
+<tr><th>POST</th><th><code>/api/jobs/transcribe</code></th><th>Criar job de transcricao</th></tr>
+<tr><th>POST</th><th><code>/api/jobs/transcribe/upload</code></th><th>Criar job de transcricao com upload</th></tr>
+<tr><th>POST</th><th><code>/api/jobs/cut</code></th><th>Criar job de corte de clips</th></tr>
+<tr><th>POST</th><th><code>/api/jobs/cut/upload</code></th><th>Criar job de corte com upload</th></tr>
 </table>
 <h3>Jobs — Gerenciar</h3>
 <table>
 <tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>GET</th><th>`/api/jobs`</th><th>Listar todos os jobs</th></tr>
-<tr><th>GET</th><th>`/api/jobs/{id}`</th><th>Status e progresso do job</th></tr>
-<tr><th>GET</th><th>`/api/jobs/{id}/logs`</th><th>Logs do job</th></tr>
-<tr><th>DELETE</th><th>`/api/jobs/{id}`</th><th>Cancelar job</th></tr>
-<tr><th>DELETE</th><th>`/api/jobs/{id}?delete=true`</th><th>Excluir job e arquivos</th></tr>
-<tr><th>POST</th><th>`/api/jobs/{id}/retry`</th><th>Re-tentar job falho</th></tr>
+<tr><th>GET</th><th><code>/api/jobs</code></th><th>Listar todos os jobs</th></tr>
+<tr><th>GET</th><th><code>/api/jobs/{id}</code></th><th>Status e progresso do job</th></tr>
+<tr><th>GET</th><th><code>/api/jobs/{id}/logs</code></th><th>Logs do job</th></tr>
+<tr><th>DELETE</th><th><code>/api/jobs/{id}</code></th><th>Cancelar job</th></tr>
+<tr><th>DELETE</th><th><code>/api/jobs/{id}?delete=true</code></th><th>Excluir job e arquivos</th></tr>
+<tr><th>POST</th><th><code>/api/jobs/{id}/retry</code></th><th>Re-tentar job falho</th></tr>
 </table>
 <h3>Jobs — Resultados</h3>
 <table>
 <tr><th>Metodo</th><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>GET</th><th>`/api/jobs/{id}/download`</th><th>Download do video dublado</th></tr>
-<tr><th>GET</th><th>`/api/jobs/{id}/download-file`</th><th>Download do video baixado</th></tr>
-<tr><th>GET</th><th>`/api/jobs/{id}/subtitles?lang=trad`</th><th>Download de legendas SRT</th></tr>
-<tr><th>GET</th><th>`/api/jobs/{id}/transcript?format=srt`</th><th>Transcricao (srt/txt/json)</th></tr>
-<tr><th>GET</th><th>`/api/jobs/{id}/clips`</th><th>Lista de clips gerados</th></tr>
-<tr><th>GET</th><th>`/api/jobs/{id}/clips/{nome}`</th><th>Download de clip individual</th></tr>
-<tr><th>GET</th><th>`/api/jobs/{id}/clips/zip`</th><th>Download de todos os clips em ZIP</th></tr>
-<tr><th>GET</th><th>`/api/jobs/{id}/transcript-summary`</th><th>Titulo e preview da transcricao (gerado on-the-fly)</th></tr>
-<tr><th>GET</th><th>`/api/jobs/{id}/video-summary`</th><th>Titulo e resumo do video dublado</th></tr>
+<tr><th>GET</th><th><code>/api/jobs/{id}/download</code></th><th>Download do video dublado</th></tr>
+<tr><th>GET</th><th><code>/api/jobs/{id}/download-file</code></th><th>Download do video baixado</th></tr>
+<tr><th>GET</th><th><code>/api/jobs/{id}/subtitles?lang=trad</code></th><th>Download de legendas SRT</th></tr>
+<tr><th>GET</th><th><code>/api/jobs/{id}/transcript?format=srt</code></th><th>Transcricao (srt/txt/json)</th></tr>
+<tr><th>GET</th><th><code>/api/jobs/{id}/clips</code></th><th>Lista de clips gerados</th></tr>
+<tr><th>GET</th><th><code>/api/jobs/{id}/clips/{nome}</code></th><th>Download de clip individual</th></tr>
+<tr><th>GET</th><th><code>/api/jobs/{id}/clips/zip</code></th><th>Download de todos os clips em ZIP</th></tr>
+<tr><th>GET</th><th><code>/api/jobs/{id}/transcript-summary</code></th><th>Titulo e preview da transcricao (gerado on-the-fly)</th></tr>
+<tr><th>GET</th><th><code>/api/jobs/{id}/video-summary</code></th><th>Titulo e resumo do video dublado</th></tr>
 </table>
 <h3>WebSocket</h3>
 <table>
 <tr><th>Endpoint</th><th>Descricao</th></tr>
-<tr><th>`WS /ws/jobs/{id}`</th><th>Progresso em tempo real</th></tr>
+<tr><th><code>WS /ws/jobs/{id}</code></th><th>Progresso em tempo real</th></tr>
 </table>
-<p>---</p>
+<hr>
 <h2>Exemplos via cURL</h2>
 <h3>Criar job de download</h3>
 <pre>
@@ -306,7 +307,7 @@ curl -X POST http://localhost:8010/api/jobs/cut \
 <pre>
 curl http://localhost:8010/api/jobs/JOB_ID
 </pre>
-<p>---</p>
+<hr>
 <h2>Estrutura de Arquivos por Job</h2>
 <pre>
 jobs/
@@ -333,7 +334,7 @@ jobs/
     └── download/            # Jobs de download
         └── video.mp4
 </pre>
-<p>---</p>
+<hr>
 <h2>Estrutura do Projeto</h2>
 <pre>
 inemavox/
@@ -368,58 +369,58 @@ inemavox/
         └── lib/
             └── api.ts            # Funcoes de acesso a API
 </pre>
-<p>---</p>
-<h2>Funcoes da API Frontend (`web/src/lib/api.ts`)</h2>
+<hr>
+<h2>Funcoes da API Frontend (<code>web/src/lib/api.ts</code>)</h2>
 <table>
 <tr><th>Funcao</th><th>Descricao</th></tr>
-<tr><th>`createJob(config)`</th><th>Criar job de dublagem</th></tr>
-<tr><th>`createJobWithUpload(file, config, onProgress)`</th><th>Dublagem com upload</th></tr>
-<tr><th>`createDownloadJob(config)`</th><th>Criar job de download</th></tr>
-<tr><th>`createTranscriptionJob(config)`</th><th>Criar job de transcricao</th></tr>
-<tr><th>`createTranscriptionJobWithUpload(file, config, onProgress)`</th><th>Transcricao com upload</th></tr>
-<tr><th>`createCutJob(config)`</th><th>Criar job de corte</th></tr>
-<tr><th>`createCutJobWithUpload(file, config, onProgress)`</th><th>Corte com upload</th></tr>
-<tr><th>`listJobs()`</th><th>Listar todos os jobs</th></tr>
-<tr><th>`getJob(jobId)`</th><th>Buscar job por ID</th></tr>
-<tr><th>`getJobLogs(jobId, lastN)`</th><th>Buscar logs do job</th></tr>
-<tr><th>`cancelJob(jobId)`</th><th>Cancelar job</th></tr>
-<tr><th>`deleteJob(jobId)`</th><th>Excluir job e arquivos</th></tr>
-<tr><th>`retryJob(jobId)`</th><th>Re-tentar job falho</th></tr>
-<tr><th>`getDownloadUrl(jobId)`</th><th>URL do video dublado</th></tr>
-<tr><th>`getDownloadFileUrl(jobId)`</th><th>URL do video baixado</th></tr>
-<tr><th>`getSubtitlesUrl(jobId, lang)`</th><th>URL das legendas</th></tr>
-<tr><th>`getTranscriptUrl(jobId, format)`</th><th>URL da transcricao</th></tr>
-<tr><th>`getClips(jobId)`</th><th>Listar clips do job</th></tr>
-<tr><th>`getClipUrl(jobId, clipName)`</th><th>URL de clip individual</th></tr>
-<tr><th>`getClipsZipUrl(jobId)`</th><th>URL do ZIP de clips</th></tr>
-<tr><th>`getTranscriptSummary(jobId)`</th><th>Titulo e preview da transcricao</th></tr>
-<tr><th>`getVideoSummary(jobId)`</th><th>Titulo e resumo do video dublado</th></tr>
-<tr><th>`getSystemStatus()`</th><th>Status do sistema</th></tr>
-<tr><th>`getOptions()`</th><th>Opcoes de modelos</th></tr>
-<tr><th>`getOllamaStatus()`</th><th>Status do Ollama</th></tr>
-<tr><th>`startOllama()`</th><th>Iniciar Ollama</th></tr>
-<tr><th>`stopOllama()`</th><th>Parar Ollama</th></tr>
-<tr><th>`pullOllamaModel(model)`</th><th>Baixar modelo Ollama</th></tr>
-<tr><th>`createJobWebSocket(jobId)`</th><th>WebSocket de progresso</th></tr>
+<tr><th><code>createJob(config)</code></th><th>Criar job de dublagem</th></tr>
+<tr><th><code>createJobWithUpload(file, config, onProgress)</code></th><th>Dublagem com upload</th></tr>
+<tr><th><code>createDownloadJob(config)</code></th><th>Criar job de download</th></tr>
+<tr><th><code>createTranscriptionJob(config)</code></th><th>Criar job de transcricao</th></tr>
+<tr><th><code>createTranscriptionJobWithUpload(file, config, onProgress)</code></th><th>Transcricao com upload</th></tr>
+<tr><th><code>createCutJob(config)</code></th><th>Criar job de corte</th></tr>
+<tr><th><code>createCutJobWithUpload(file, config, onProgress)</code></th><th>Corte com upload</th></tr>
+<tr><th><code>listJobs()</code></th><th>Listar todos os jobs</th></tr>
+<tr><th><code>getJob(jobId)</code></th><th>Buscar job por ID</th></tr>
+<tr><th><code>getJobLogs(jobId, lastN)</code></th><th>Buscar logs do job</th></tr>
+<tr><th><code>cancelJob(jobId)</code></th><th>Cancelar job</th></tr>
+<tr><th><code>deleteJob(jobId)</code></th><th>Excluir job e arquivos</th></tr>
+<tr><th><code>retryJob(jobId)</code></th><th>Re-tentar job falho</th></tr>
+<tr><th><code>getDownloadUrl(jobId)</code></th><th>URL do video dublado</th></tr>
+<tr><th><code>getDownloadFileUrl(jobId)</code></th><th>URL do video baixado</th></tr>
+<tr><th><code>getSubtitlesUrl(jobId, lang)</code></th><th>URL das legendas</th></tr>
+<tr><th><code>getTranscriptUrl(jobId, format)</code></th><th>URL da transcricao</th></tr>
+<tr><th><code>getClips(jobId)</code></th><th>Listar clips do job</th></tr>
+<tr><th><code>getClipUrl(jobId, clipName)</code></th><th>URL de clip individual</th></tr>
+<tr><th><code>getClipsZipUrl(jobId)</code></th><th>URL do ZIP de clips</th></tr>
+<tr><th><code>getTranscriptSummary(jobId)</code></th><th>Titulo e preview da transcricao</th></tr>
+<tr><th><code>getVideoSummary(jobId)</code></th><th>Titulo e resumo do video dublado</th></tr>
+<tr><th><code>getSystemStatus()</code></th><th>Status do sistema</th></tr>
+<tr><th><code>getOptions()</code></th><th>Opcoes de modelos</th></tr>
+<tr><th><code>getOllamaStatus()</code></th><th>Status do Ollama</th></tr>
+<tr><th><code>startOllama()</code></th><th>Iniciar Ollama</th></tr>
+<tr><th><code>stopOllama()</code></th><th>Parar Ollama</th></tr>
+<tr><th><code>pullOllamaModel(model)</code></th><th>Baixar modelo Ollama</th></tr>
+<tr><th><code>createJobWebSocket(jobId)</code></th><th>WebSocket de progresso</th></tr>
 </table>
-<p>---</p>
+<hr>
 <h2>Motores de IA</h2>
 <table>
 <tr><th>Tipo</th><th>Motores</th><th>Detalhes</th></tr>
-<tr><th>**TTS**</th><th>Edge TTS, Bark, XTTS, Piper</th><th>Ver [docs/dublar.md#motores-tts](docs/dublar.md#motores-tts)</th></tr>
-<tr><th>**ASR**</th><th>Whisper (tiny→large-v3), Parakeet 1.1B</th><th>Ver [docs/transcrever.md#modelos-asr](docs/transcrever.md#modelos-asr)</th></tr>
-<tr><th>**Traducao**</th><th>M2M100 418M/1.2B, Ollama</th><th>Ver [docs/dublar.md#motores-de-traducao](docs/dublar.md#motores-de-traducao)</th></tr>
-<tr><th>**LLM (corte viral)**</th><th>Ollama, OpenAI, Anthropic, Groq, DeepSeek, OpenRouter</th><th>Ver [docs/cortar.md#providers-llm-modo-viral](docs/cortar.md#providers-llm-modo-viral)</th></tr>
+<tr><th><strong>TTS</strong></th><th>Edge TTS, Bark, XTTS, Piper</th><th>Ver <a href="docs/dublar.md#motores-tts">docs/dublar.md#motores-tts</a></th></tr>
+<tr><th><strong>ASR</strong></th><th>Whisper (tiny→large-v3), Parakeet 1.1B</th><th>Ver <a href="docs/transcrever.md#modelos-asr">docs/transcrever.md#modelos-asr</a></th></tr>
+<tr><th><strong>Traducao</strong></th><th>M2M100 418M/1.2B, Ollama</th><th>Ver <a href="docs/dublar.md#motores-de-traducao">docs/dublar.md#motores-de-traducao</a></th></tr>
+<tr><th><strong>LLM (corte viral)</strong></th><th>Ollama, OpenAI, Anthropic, Groq, DeepSeek, OpenRouter</th><th>Ver <a href="docs/cortar.md#providers-llm-modo-viral">docs/cortar.md#providers-llm-modo-viral</a></th></tr>
 </table>
-<p>---</p>
+<hr>
 <h2>Configuracao</h2>
 <h3>Variaveis de Ambiente</h3>
 <table>
 <tr><th>Variavel</th><th>Padrao</th><th>Descricao</th></tr>
-<tr><th>`JOBS_DIR`</th><th>`jobs/`</th><th>Diretorio para armazenar os jobs</th></tr>
-<tr><th>`DOCKER_GPU_IMAGE`</th><th>`inemavox:gpu`</th><th>Imagem Docker com GPU</th></tr>
-<tr><th>`OLLAMA_HOST`</th><th>`http://localhost:11434`</th><th>URL do servidor Ollama</th></tr>
-<tr><th>`NEXT_PUBLIC_API_URL`</th><th>`&quot;&quot;` (relativo)</th><th>URL do backend para o frontend</th></tr>
+<tr><th><code>JOBS_DIR</code></th><th><code>jobs/</code></th><th>Diretorio para armazenar os jobs</th></tr>
+<tr><th><code>DOCKER_GPU_IMAGE</code></th><th><code>inemavox:gpu</code></th><th>Imagem Docker com GPU</th></tr>
+<tr><th><code>OLLAMA_HOST</code></th><th><code>http://localhost:11434</code></th><th>URL do servidor Ollama</th></tr>
+<tr><th><code>NEXT_PUBLIC_API_URL</code></th><th><code>&quot;&quot;</code> (relativo)</th><th>URL do backend para o frontend</th></tr>
 </table>
 <h3>Docker — Flags obrigatorias</h3>
 <pre>
@@ -431,7 +432,7 @@ docker run \
   --network host \
   inemavox:gpu
 </pre>
-<p>---</p>
+<hr>
 <h2>Troubleshooting</h2>
 <h3>API offline no frontend</h3>
 <pre>
@@ -464,7 +465,7 @@ docker restart openclaw-ollama
 docker logs openclaw-ollama 2&gt;&amp;1 | grep &quot;inference compute&quot;
 </pre>
 <p><strong>Nota:</strong> Nao substituir o <code>libggml-cuda.so</code> — o do jetpack6 quebra o NVML discovery.</p>
-<h3>Job preso em &quot;queued&quot;</h3>
+<h3>Job preso em "queued"</h3>
 <pre>
 # Verificar processos Python do job
 ps aux | grep dublar_pro
@@ -475,7 +476,7 @@ kill &lt;PID&gt;
 <pre>
 ./venv/bin/pip install -U yt-dlp
 </pre>
-<p>---</p>
+<hr>
 <h2>Hardware Testado</h2>
 <table>
 <tr><th>Componente</th><th>Detalhes</th></tr>
@@ -483,13 +484,13 @@ kill &lt;PID&gt;
 <tr><th>CPU</th><th>ARM64 — 20 cores</th></tr>
 <tr><th>RAM</th><th>119 GB</th></tr>
 <tr><th>OS</th><th>Ubuntu 24.04 LTS</th></tr>
-<tr><th>Base Image</th><th>`nvcr.io/nvidia/pytorch:25.01-py3`</th></tr>
+<tr><th>Base Image</th><th><code>nvcr.io/nvidia/pytorch:25.01-py3</code></th></tr>
 </table>
-<p>---</p>
+<hr>
 <h2>Historico de Versoes</h2>
 <table>
 <tr><th>Versao</th><th>Descricao</th></tr>
-<tr><th>**1.9.3**</th><th>Fix download prefill + tratamento erro Facebook Reels</th></tr>
+<tr><th><strong>1.9.3</strong></th><th>Fix download prefill + tratamento erro Facebook Reels</th></tr>
 <tr><th>1.9.2</th><th>Prefill no retentar do download</th></tr>
 <tr><th>1.9.1</th><th>Fix topics mode tiny clips e context window dinamico</th></tr>
 <tr><th>1.9.0</th><th>Cut page topics mode, ASR engine selector, retry prefill</th></tr>
@@ -498,7 +499,6 @@ kill &lt;PID&gt;
 <tr><th>1.7.x</th><th>Facebook Reels com cookies do Firefox; fixes de compatibilidade</th></tr>
 <tr><th>1.0.0</th><th>Interface web com todas as funcionalidades principais</th></tr>
 </table>
-</div>
 <div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-vox">arckhe-vox</a></div>
 </body>
 </html>
